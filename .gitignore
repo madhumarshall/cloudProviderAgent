@@ -1,0 +1,19 @@
+.venv/
+.venv-linux/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and runtime data - never commit
+.env
+.env.*
+!.env.example
+user_data/
+# Portable Python is local-only; recreate the environment with scripts/setup.*
+runtime/
+.cloudforge/sessions/
+*.log
