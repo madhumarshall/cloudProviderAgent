@@ -13,6 +13,49 @@ CloudForge was created from the general-purpose ForgeAI agent; sessions, memory,
 MCP and providers all work the same way. Everything below about the cloud layer is **tested only with mocks/fakes** (no real
 AWS/Azure/GCP account was used).
 
+## Quick start (copy-paste, in this order)
+
+Paths below assume the project is in `C:\Agents\cloud_agent` (`/c/Agents/cloud_agent` in Git Bash). Replace them if yours differs.
+
+**A. Install once (Windows, Git Bash)** - needs Python 3.11+ already installed:
+```bash
+cd /c/Agents/cloud_agent
+bash scripts/setup.sh          # creates .venv, installs, runs tests + doctor, offers the setup wizard
+```
+Ubuntu/WSL/macOS: `cd cloud_agent && bash install.sh` (not `sudo`). Windows without Git Bash: double-click `install.cmd`.
+
+**B. Make a short `cloudforge` command (Git Bash, once)**
+```bash
+echo "alias cloudforge='bash /c/Agents/cloud_agent/scripts/cloudforge.sh'" >> ~/.bashrc
+source ~/.bashrc
+```
+Ubuntu/WSL: `install.sh` already created the `cloudforge` command. On Windows cmd/PowerShell use `C:\Agents\cloud_agent\scripts\cloudforge.cmd` instead.
+
+**C. Pick the AI model provider + API key (once)** - key is typed masked, never stored in the repo:
+```bash
+cloudforge setup
+```
+It asks for the provider (OpenAI, Gemini, Groq, OpenRouter, Ollama, ...), the key, the model, then offers cloud setup (step D).
+
+**D. Connect your cloud (once per cloud; install the cloud CLI first)**
+```bash
+cloudforge cloud setup             # choose aws / azure / gcp, default profile/region/subscription/project, optional login
+cloudforge cloud login aws         # or: azure, gcp   -> lists login methods (SSO, device code, ...)
+cloudforge cloud status            # shows logged in / not logged in / CLI missing per cloud
+```
+CLIs to install yourself: AWS CLI v2 (`aws`), Azure CLI (`az`), Google Cloud CLI (`gcloud`).
+
+**E. Use it**
+```bash
+cd /c/some/folder                  # this folder becomes the workspace (files the agent may read/write)
+cloudforge                         # interactive chat; then type e.g.  list my S3 buckets that are public
+cloudforge run "audit IAM in my AWS account"     # one-shot
+```
+Inside chat: `/help`, `/cloud status`, `/cloud login azure`, `/aws` `/azure` `/gcp` (force that cloud's skill), `/mode plan` (read-only, no changes), `/exit`.
+Read-only cloud calls run directly; anything that changes resources asks you first.
+
+**Nothing works?** `cloudforge doctor` shows what is missing (Python, API key, cloud CLIs); see `docs/troubleshooting.md`.
+
 ## Cloud features
 
 | Feature | How |
